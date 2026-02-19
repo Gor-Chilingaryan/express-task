@@ -15,6 +15,7 @@ export const getAllOrdersService = (orderMin = 3300, orderMax = 1e6, orderStatus
       return order
     }
   })
+
   return { httpStatus: OK, message: 'Orders found', data: filteredDate }
 }
 
@@ -24,6 +25,7 @@ export const getOrderByIdService = (id) => {
   if (order) {
     return { httpStatus: OK, message: 'Order found', data: order }
   }
+
   return { httpStatus: NOT_FOUND, message: 'Order not found', data: null }
 }
 
@@ -31,6 +33,7 @@ export const createOrderService = (order) => {
   if (order.length && order.quantity && order.price) {
     return { httpStatus: BAD_REQUEST, message: 'Order is required', data: null }
   }
+
   const newOrder = {
     "id": `ord_${Math.random().toString().slice(2, 7)}`,
     "userId": `user_${Math.random().toString().slice(2, 5)}`,
@@ -40,26 +43,29 @@ export const createOrderService = (order) => {
     "createdAt": new Date().toISOString()
   }
   data.push(newOrder)
+
   return { httpStatus: CREATED, message: 'Order created', data: newOrder }
 
 }
 
 export const updateOrderByIdService = (id, order) => {
+  const { status, items } = order
+
   const orderIndex = data.findIndex(order => order.id === id)
   let orderDate = data[orderIndex]
-  const { status, items } = order
-  const updatedOrderStatusIndex = ordersStatuses.findIndex(item => item.orderStatus === status)
   const orderDateStatusIndex = ordersStatuses
     .findIndex(item => orderDate.status === item.orderStatus)
-
+ 
+  const updatedOrderStatusIndex = ordersStatuses.findIndex(item => item.orderStatus === status)
+  
   if (updatedOrderStatusIndex < orderDateStatusIndex) {
-    return { httpStatus: BAD_REQUEST, message: 'You cannot update ', data: null }
+    return { httpStatus: BAD_REQUEST, message: 'You cannot update the order status ', data: null }
   }
-  //ordersStatusi powerov  nayel ete  ekac statusi powery aveli bardzra nor poxel
 
   orderDate.status = status
   orderDate.items = items
   orderDate.totalAmount = items.reduce((acc, item) => acc += item.price, 0)
+
   return { httpStatus: OK, message: 'Order updated', data: orderDate }
 }
 
@@ -71,5 +77,6 @@ export const deleteOrderByIdService = (id) => {
     data.splice(orderIndex, 1)
     return { httpStatus: OK, message: `Order with id ${deletedOrderId}  is  deleted` }
   }
+  
   return { httpStatus: NOT_FOUND, message: 'Order not found or not pending' }
 }
