@@ -79,12 +79,32 @@ export const deleteOrderByIdService = (id) => {
   return { httpStatus: NOT_FOUND, message: 'Order not found or not pending' }
 }
 
-function checkOrderValidity(order) {
-  if (!order?.length) {
-    for (let i = 0; i < order.length; i++) {
-      if (!order[i].quantity && !order[i].price) {
-        return { httpStatus: BAD_REQUEST, message: 'Order is required', data: null }
-      }
+function checkOrderValidity (order) {
+
+  if (!Array.isArray(order) || order.length === 0) {
+    return {
+      httpStatus: BAD_REQUEST,
+      message: 'Order must contain at least one item',
+      data: null
+    };
+  }
+
+  for (let i = 0; i < order.length; i++) {
+    const item = order[i];
+
+
+    if (item.quantity <= 0 || item.price <= 0) {
+      return {
+        httpStatus: BAD_REQUEST,
+        message: `Invalid item at index ${i}: check quantity and price`,
+        data: null
+      };
     }
   }
+
+  return {
+    httpStatus: OK,
+    message: 'Order is valid',
+    data: null
+  };
 }
