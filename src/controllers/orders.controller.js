@@ -5,7 +5,6 @@ import {
   createOrderService,
   updateOrderByIdService
 } from '../services/orders.service.js'
-import ordersStatuses from '../config/ordersStatus.js'
 
 export const getOrders = (req, res) => {
   const { httpStatus, message, data } = getAllOrdersService()

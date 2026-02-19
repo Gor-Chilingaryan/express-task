@@ -30,9 +30,7 @@ export const getOrderByIdService = (id) => {
 }
 
 export const createOrderService = (order) => {
-  if (order.length && order.quantity && order.price) {
-    return { httpStatus: BAD_REQUEST, message: 'Order is required', data: null }
-  }
+  checkOrderValidity(order)
 
   const newOrder = {
     "id": `ord_${Math.random().toString().slice(2, 7)}`,
@@ -55,9 +53,9 @@ export const updateOrderByIdService = (id, order) => {
   let orderDate = data[orderIndex]
   const orderDateStatusIndex = ordersStatuses
     .findIndex(item => orderDate.status === item.orderStatus)
- 
+
   const updatedOrderStatusIndex = ordersStatuses.findIndex(item => item.orderStatus === status)
-  
+
   if (updatedOrderStatusIndex < orderDateStatusIndex) {
     return { httpStatus: BAD_REQUEST, message: 'You cannot update the order status ', data: null }
   }
@@ -77,6 +75,16 @@ export const deleteOrderByIdService = (id) => {
     data.splice(orderIndex, 1)
     return { httpStatus: OK, message: `Order with id ${deletedOrderId}  is  deleted` }
   }
-  
+
   return { httpStatus: NOT_FOUND, message: 'Order not found or not pending' }
+}
+
+function checkOrderValidity(order) {
+  if (!order?.length) {
+    for (let i = 0; i < order.length; i++) {
+      if (!order[i].quantity && !order[i].price) {
+        return { httpStatus: BAD_REQUEST, message: 'Order is required', data: null }
+      }
+    }
+  }
 }

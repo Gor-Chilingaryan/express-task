@@ -1,9 +1,10 @@
 const ordersStatuses = [
+  { orderStatus: 'cancelled' },
   { orderStatus: 'recent' },
   { orderStatus: 'pending' },
   { orderStatus: 'shipped' },
   { orderStatus: 'delivered' },
-  { orderStatus: 'cancelled' },
+  
 ]
 
 export default ordersStatuses
