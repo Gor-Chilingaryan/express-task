@@ -1,6 +1,8 @@
 import express from 'express'
 import 'dotenv/config'
 import ordersRouter from './routes/orders.route.js'
+
+
 const app = express()
 
 app.use(express.json())
@@ -11,4 +13,3 @@ app.get('/', (req, res) => {
 })
 
 export default app
- 
